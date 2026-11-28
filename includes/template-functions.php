@@ -41,19 +41,25 @@ function wpct_ce_landing_badges($remote)
     $buffer = ob_get_clean();
     return str_replace(["\r", "\n"], '', $buffer);
 }
+function wpct_ce_landing_company_logo($remote)
+{
+    $company_logo = $remote->get('company_logo');
+    if ($company_logo) {
+
+        return ('<figure class="wp-block-image size-large" style="height:64px; width: 104px;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: contain;" alt="" src="' . $company_logo . '" data-object-fit="contain"/></figure>');
+    } else {
+        return ('<figure class="wp-block-image size-large" style="height:64px; width: 104px;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: contain;" alt="" src="' . get_stylesheet_directory_uri() . '/img/ce-landing-default.jpeg' . '" data-object-fit="contain"/></figure>');
+    }
+}
 
 function wpct_ce_landing_primary_image($remote)
 {
     $primary_image = $remote->get('primary_image_file');
     if ($primary_image) {
 
-        return ('
-    <img class="wp-block-cover__image-background wp-image-5684" alt="" src="' . $primary_image . '" data-object-fit="cover"/>
-    ');
+        return ('<figure class="wp-block-image size-large" style="height:100%;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: cover;" alt="" src="' . $primary_image . '" data-object-fit="cover"/></figure>');
     } else {
-        return ('
-    <img class="wp-block-cover__image-background wp-image-5684" alt="" src="' . get_stylesheet_directory_uri() . '/img/ce-landing-default.jpeg' . '" data-object-fit="cover"/>
-    ');
+        return ('<figure class="wp-block-image size-large" style="height:100%;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: cover;" alt="" src="' . get_stylesheet_directory_uri() . '/img/ce-landing-default.jpeg' . '" data-object-fit="cover"/></figure>');
     }
 }
 
@@ -62,15 +68,14 @@ function wpct_ce_landing_secondary_image($remote)
     $secondary_image = $remote->get('secondary_image_file');
     if ($secondary_image) {
 
-        return ('
-    <img class="wp-block-cover__image-background wp-image-5684" alt="" src="' . $secondary_image . '" data-object-fit="cover"/>
-    ');
+        return ('<figure class="wp-block-image size-large" style="height:100%;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: cover;" alt="" src="' . $secondary_image . '" data-object-fit="cover"/></figure>');
     } else {
-        return ('
-    <img class="wp-block-cover__image-background wp-image-5684" alt="" src="' . get_stylesheet_directory_uri() . '/img/ce-landing-default.jpeg' . '" data-object-fit="cover"/>
-    ');
+        return ('<figure class="wp-block-image size-large" style="height:100%;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit:cover" alt="" src="' . get_stylesheet_directory_uri() . '/img/ce-landing-default.jpeg' . '" data-object-fit="cover"/></figure>');
     }
 }
+
+
+
 
 function wpct_ce_landing_services($remote)
 {
@@ -107,6 +112,69 @@ function wpct_ce_landing_services($remote)
     $buffer = ob_get_clean();
     return str_replace(["\r", "\n"], '', $buffer);
 }
+
+function wpct_ce_landing_header_name($remote)
+{
+    $ce_name = $remote->get('name');
+    ob_start();
+?>
+    <!-- wp:heading {"level":4,"style":{"elements":{"link":{"color":{"text":"var:preset|color|main"}}}},"textColor":"main","fontFamily":"primary"} -->
+    <h4 class="wp-block-heading has-main-color has-text-color has-link-color has-primary-font-family"><?php echo $ce_name; ?></h4>
+    <!-- /wp:heading -->
+
+<?php
+    $buffer = ob_get_clean();
+    return str_replace(["\r", "\n"], '', $buffer);
+}
+
+function wpct_ce_landing_header_buttons($remote)
+{
+
+    $cooperator_buttons = $remote->get('cooperator_buttons');
+    $locale = apply_filters('wpct_i18n_current_language', null, 'locale');
+
+    ob_start();
+
+?>
+    <!-- wp:buttons {"className":"is-style-default","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|20"}}}} -->
+    <div class="wp-block-buttons is-style-default"><!-- wp:button {"backgroundColor":"main","textColor":"base","className":"is-style-rounded","style":{"typography":{"textTransform":"none"}}} -->
+        <div class="wp-block-button is-style-rounded">
+            <a class="wp-block-button__link has-base-color has-main-background-color has-text-color has-background wp-element-button" href="#contacte" style="text-transform:none">
+                <?php if ($locale === 'ca_ES') { ?>
+                    Contacta
+                <?php } elseif ($locale === 'es_ES') { ?>
+                    Contacta
+                <?php } elseif ($locale === 'eu') { ?>
+                    Kontaktatu
+                <?php } ?>
+            </a>
+        </div>
+        <!-- /wp:button -->
+        <?php if ($cooperator_buttons) : ?>
+            <!-- wp:button {"backgroundColor":"brand","textColor":"base","className":"is-style-rounded","style":{"typography":{"textTransform":"none"}}} -->
+            <div class="wp-block-button is-style-rounded">
+                <a class="wp-block-button__link has-base-color has-brand-background-color has-text-color has-background wp-element-button" href="#uneix-te" style="text-transform:none">
+                    <?php if ($locale === 'ca_ES') { ?>
+                        Fes-te'n soci/a
+                    <?php } elseif ($locale === 'es_ES') { ?>
+                        Hazte socio/a
+                    <?php } elseif ($locale === 'eu') { ?>
+                        Egin zaitez bazkide
+                    <?php } ?>
+                </a>
+            </div>
+            <!-- /wp:button -->
+        <?php endif; ?>
+    </div>
+    <!-- /wp:buttons -->
+
+
+<?php
+    $buffer = ob_get_clean();
+    return str_replace(["\r", "\n"], '', $buffer);
+}
+
+
 
 function wpct_ce_landing_leads_script($remote)
 {

@@ -68,6 +68,17 @@ body.home .ce-home-landings-section .slick-arrow {
   position: relative;
 }
 
+.find-your-community .wp-block-wpct-block-slider-row {
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+}
+.find-your-community .wpct-block-slider-row-step figure {
+  min-width: 193px;
+}
+.find-your-community .wpct-block-slider-row-step figure img {
+  width: 100% !important;
+}
+
 .find-your-community #step1,
 .find-your-community #step2,
 .find-your-community #step3,
@@ -99,6 +110,17 @@ body.home .ce-home-landings-section .slick-arrow {
   white-space: pre;
 }
 
+.join-your-community figure,
+.join-your-community img {
+  height: 100% !important;
+}
+
+.participate-your-community .wp-block-wpct-block-slider-row {
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 5%;
+}
+
 #qui-som-button a {
   padding-right: var(--wp--custom--spacing--sxl);
   padding-left: var(--wp--custom--spacing--sxl);
@@ -123,10 +145,16 @@ body.home .ce-home-landings-section .slick-arrow {
   }
   #home-news .wpct-block-slider-wrapper .slick-track {
     display: flex !important;
-    gap: 5% !important;
+    gap: 45px !important;
   }
 }
 /*step numbers for mobile slider*/
+@media (min-width: 782px) and (max-width: 1026px) {
+  .find-your-community .wpct-block-slider-row-step figure {
+    min-width: unset !important;
+  }
+}
+
 @media (max-width: 782px) {
   .find-your-community #step-number {
     position: absolute;
@@ -135,6 +163,75 @@ body.home .ce-home-landings-section .slick-arrow {
     left: 45%;
     top: 95%;
   }
+
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step {
+    width: 100%;
+  }
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row {
+    min-height: 300px !important;
+  }
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row
+    .ce-step-row-group {
+    flex-basis: 100% !important;
+  }
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row
+    .ce-step-row-group
+    figure,
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row
+    .ce-step-row-group
+    figure
+    img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .find-your-community #step-arrow {
+    display: none !important;
+  }
+  .participate-your-community {
+    padding-left: var(--wp--custom--spacing--sm) !important;
+    padding-right: var(--wp--custom--spacing--sm) !important;
+  }
+  .participate-your-community .participate-slider-row {
+    display: block;
+  }
+  .participate-your-community .participate-slider-row .participate-side-block,
+  .participate-your-community .participate-slider-row .wp-block-spacer {
+    display: none;
+  }
+  .participate-your-community
+    .participate-slider-row
+    .wpct-block-slider-row
+    figure,
+  .participate-your-community
+    .participate-slider-row
+    .wpct-block-slider-row
+    img {
+    width: 100%;
+    height: 100%;
+    max-height: 300px !important;
+  }
+
+  /* to delete */
+
   .find-your-community #step1,
   .find-your-community #step2,
   .find-your-community #step3,
@@ -143,6 +240,8 @@ body.home .ce-home-landings-section .slick-arrow {
     background-size: contain;
   }
 }
+
+/* start to delete */
 
 .find-your-community #step1 {
   background-image: url(/wp-content/themes/wp-coop-ce-theme-v-2/img/icons/Apuntat1.jpg);
@@ -156,6 +255,8 @@ body.home .ce-home-landings-section .slick-arrow {
 .find-your-community #step4 {
   background-image: url(/wp-content/themes/wp-coop-ce-theme-v-2/img/icons/Apuntat4.jpg);
 }
+
+/* end to delete */
 
 /* map block */
 

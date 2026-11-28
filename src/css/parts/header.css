@@ -26,15 +26,6 @@
   }
 }
 
-/* Hide euskera from header */
-
-/* #ce-header-desktop .wpml-ls .wpml-ls-item-eu,
-#ce-header-mobile-tablet
-  .wpml-language-switcher-navigation-block
-  ul
-  .wp-block-navigation-item:last-child {
-  display: none;
-} */
 /*NOU CODI CÒDEC*/
 /*Desktop version*/
 
@@ -130,9 +121,6 @@
 #ce-header-mobile-nav .wp-block-navigation__responsive-dialog {
   margin-top: 0;
 }
-/* #ce-header-mobile-nav .wp-block-navigation__responsive-container.is-menu-open {
-  padding: var(--wp--custom--spacing--sm);
-} */
 #ce-header-mobile-nav
   .wp-block-navigation__responsive-container-content
   .wp-block-navigation__container,
@@ -179,20 +167,7 @@
   margin: 0;
   padding: 0;
 }
-/* #ce-header-mobile-nav
-  .wp-block-navigation__responsive-container-content
-  > .wp-block-navigation__container
-  .wp-block-navigation-item:first-child {
-  padding: 0;
-  position: absolute;
-  top: 0;
-} */
-/* #ce-header-mobile-nav
-  .wp-block-navigation__responsive-container-content
-  > .wp-block-navigation__container
-  .wp-block-navigation-item:nth-child(2) {
-  margin-top: 70px;
-} */
+
 #ce-header-mobile-nav
   .wp-block-navigation__responsive-container-content
   > .wp-block-navigation__container
@@ -366,4 +341,33 @@
   svg {
   width: 25px;
   height: 25px;
+}
+
+/*HEADER LANDINGS*/
+
+#ce-header-landing-desktop #upper-main-nav .wp-block-paragraph strong,
+#ce-header-landing-mobile #upper-main-nav .wp-block-paragraph strong {
+  font-weight: var(--wp--custom--font-weight--bold) !important;
+}
+#ce-header-landing-desktop #upper-main-nav .wpml-ls ul {
+  border-right: none;
+  padding: 0 0 0 15px;
+}
+#ce-header-landing-mobile #upper-main-nav .wpml-ls ul,
+#ce-header-landing-mobile #upper-main-nav .wpml-ls {
+  width: fit-content;
+}
+#ce-header-landing-mobile #upper-main-nav .wpml-ls ul {
+  border-right: none;
+  padding: 0 0 0 15px;
+}
+#ce-header-landing-mobile #ce-header {
+  box-shadow: 0 5px 10px rgb(0 0 0 / 0.1);
+}
+#ce-header-landing-mobile #ce-header figure {
+  width: auto !important;
+}
+#ce-header-landing-mobile #ce-header .wp-block-buttons .wp-block-button a {
+  font-size: var(--wp--preset--font-size--x-small) !important;
+  border-radius: revert-rule !important;
 }

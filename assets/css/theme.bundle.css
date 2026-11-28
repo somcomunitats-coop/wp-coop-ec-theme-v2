@@ -6104,14 +6104,6 @@ body h3.wp-block-heading {
     padding-right: var(--wp--custom--spacing--sxxs);
   }
 }
-/* Hide euskera from header */
-/* #ce-header-desktop .wpml-ls .wpml-ls-item-eu,
-#ce-header-mobile-tablet
-  .wpml-language-switcher-navigation-block
-  ul
-  .wp-block-navigation-item:last-child {
-  display: none;
-} */
 /*NOU CODI CÒDEC*/
 /*Desktop version*/
 @media only screen and (min-width: 1255px) {
@@ -6203,9 +6195,6 @@ body h3.wp-block-heading {
 #ce-header-mobile-nav .wp-block-navigation__responsive-dialog {
   margin-top: 0;
 }
-/* #ce-header-mobile-nav .wp-block-navigation__responsive-container.is-menu-open {
-  padding: var(--wp--custom--spacing--sm);
-} */
 #ce-header-mobile-nav
   .wp-block-navigation__responsive-container-content
   .wp-block-navigation__container,
@@ -6252,20 +6241,6 @@ body h3.wp-block-heading {
   margin: 0;
   padding: 0;
 }
-/* #ce-header-mobile-nav
-  .wp-block-navigation__responsive-container-content
-  > .wp-block-navigation__container
-  .wp-block-navigation-item:first-child {
-  padding: 0;
-  position: absolute;
-  top: 0;
-} */
-/* #ce-header-mobile-nav
-  .wp-block-navigation__responsive-container-content
-  > .wp-block-navigation__container
-  .wp-block-navigation-item:nth-child(2) {
-  margin-top: 70px;
-} */
 #ce-header-mobile-nav
   .wp-block-navigation__responsive-container-content
   > .wp-block-navigation__container
@@ -6436,6 +6411,33 @@ body h3.wp-block-heading {
   svg {
   width: 25px;
   height: 25px;
+}
+/*HEADER LANDINGS*/
+#ce-header-landing-desktop #upper-main-nav .wp-block-paragraph strong,
+#ce-header-landing-mobile #upper-main-nav .wp-block-paragraph strong {
+  font-weight: var(--wp--custom--font-weight--bold) !important;
+}
+#ce-header-landing-desktop #upper-main-nav .wpml-ls ul {
+  border-right: none;
+  padding: 0 0 0 15px;
+}
+#ce-header-landing-mobile #upper-main-nav .wpml-ls ul,
+#ce-header-landing-mobile #upper-main-nav .wpml-ls {
+  width: fit-content;
+}
+#ce-header-landing-mobile #upper-main-nav .wpml-ls ul {
+  border-right: none;
+  padding: 0 0 0 15px;
+}
+#ce-header-landing-mobile #ce-header {
+  box-shadow: 0 5px 10px rgb(0 0 0 / 0.1);
+}
+#ce-header-landing-mobile #ce-header figure {
+  width: auto !important;
+}
+#ce-header-landing-mobile #ce-header .wp-block-buttons .wp-block-button a {
+  font-size: var(--wp--preset--font-size--x-small) !important;
+  border-radius: revert-rule !important;
 }
 footer.wp-block-template-part a {
   color: var(--wp--preset--color--base);
@@ -6817,6 +6819,16 @@ body.home .ce-home-landings-section .slick-arrow {
 .find-your-community #step {
   position: relative;
 }
+.find-your-community .wp-block-wpct-block-slider-row {
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+}
+.find-your-community .wpct-block-slider-row-step figure {
+  min-width: 193px;
+}
+.find-your-community .wpct-block-slider-row-step figure img {
+  width: 100% !important;
+}
 .find-your-community #step1,
 .find-your-community #step2,
 .find-your-community #step3,
@@ -6846,6 +6858,15 @@ body.home .ce-home-landings-section .slick-arrow {
   content: "\A";
   white-space: pre;
 }
+.join-your-community figure,
+.join-your-community img {
+  height: 100% !important;
+}
+.participate-your-community .wp-block-wpct-block-slider-row {
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 5%;
+}
 #qui-som-button a {
   padding-right: var(--wp--custom--spacing--sxl);
   padding-left: var(--wp--custom--spacing--sxl);
@@ -6867,10 +6888,15 @@ body.home .ce-home-landings-section .slick-arrow {
   }
   #home-news .wpct-block-slider-wrapper .slick-track {
     display: flex !important;
-    gap: 5% !important;
+    gap: 45px !important;
   }
 }
 /*step numbers for mobile slider*/
+@media (min-width: 782px) and (max-width: 1026px) {
+  .find-your-community .wpct-block-slider-row-step figure {
+    min-width: unset !important;
+  }
+}
 @media (max-width: 782px) {
   .find-your-community #step-number {
     position: absolute;
@@ -6879,6 +6905,75 @@ body.home .ce-home-landings-section .slick-arrow {
     left: 45%;
     top: 95%;
   }
+
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step {
+    width: 100%;
+  }
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row {
+    min-height: 300px !important;
+  }
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row
+    .ce-step-row-group {
+    flex-basis: 100% !important;
+  }
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row
+    .ce-step-row-group
+    figure,
+  .find-your-community
+    .wp-block-wpct-block-slider-row
+    .slick-slide
+    .wpct-block-slider-row-step
+    .ce-step-row
+    .ce-step-row-group
+    figure
+    img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .find-your-community #step-arrow {
+    display: none !important;
+  }
+  .participate-your-community {
+    padding-left: var(--wp--custom--spacing--sm) !important;
+    padding-right: var(--wp--custom--spacing--sm) !important;
+  }
+  .participate-your-community .participate-slider-row {
+    display: block;
+  }
+  .participate-your-community .participate-slider-row .participate-side-block,
+  .participate-your-community .participate-slider-row .wp-block-spacer {
+    display: none;
+  }
+  .participate-your-community
+    .participate-slider-row
+    .wpct-block-slider-row
+    figure,
+  .participate-your-community
+    .participate-slider-row
+    .wpct-block-slider-row
+    img {
+    width: 100%;
+    height: 100%;
+    max-height: 300px !important;
+  }
+
+  /* to delete */
+
   .find-your-community #step1,
   .find-your-community #step2,
   .find-your-community #step3,
@@ -6887,6 +6982,7 @@ body.home .ce-home-landings-section .slick-arrow {
     background-size: contain;
   }
 }
+/* start to delete */
 .find-your-community #step1 {
   background-image: url(/wp-content/themes/wp-coop-ce-theme-v-2/img/icons/Apuntat1.jpg);
 }
@@ -6899,6 +6995,7 @@ body.home .ce-home-landings-section .slick-arrow {
 .find-your-community #step4 {
   background-image: url(/wp-content/themes/wp-coop-ce-theme-v-2/img/icons/Apuntat4.jpg);
 }
+/* end to delete */
 /* map block */
 @media (max-width: 782px) {
   #mapa iframe {
