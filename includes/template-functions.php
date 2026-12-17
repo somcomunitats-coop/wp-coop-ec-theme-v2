@@ -46,9 +46,9 @@ function wpct_ce_landing_company_logo($remote)
     $company_logo = $remote->get('company_logo');
     if ($company_logo) {
 
-        return ('<figure class="wp-block-image size-large" style="height:64px; width: 104px;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: contain;" alt="" src="' . $company_logo . '" data-object-fit="contain"/></figure>');
+        return ('<figure class="wp-block-image size-large" style="height:64px; width: auto; max-width:85px;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: contain;" alt="" src="' . $company_logo . '" data-object-fit="contain"/></figure>');
     } else {
-        return ('<figure class="wp-block-image size-large" style="height:64px; width: 104px;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: contain;" alt="" src="' . get_stylesheet_directory_uri() . '/img/ce-landing-default.jpeg' . '" data-object-fit="contain"/></figure>');
+        return ('<figure class="wp-block-image size-large" style="height:64px; width: auto;"><img class="wp-block-cover__image-background wp-image-5684" style="height:100%; object-fit: contain;" alt="" src="' . get_stylesheet_directory_uri() . '/img/logo_landings.png' . '" data-object-fit="contain"/></figure>');
     }
 }
 
